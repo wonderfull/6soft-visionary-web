@@ -83,7 +83,7 @@ export function HeroSection() {
           className={`mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100' : 'opacity-0 translate-y-10'}`}
         >
           <div className="glass-panel rounded-lg p-6 text-center">
-            <div className="font-display font-bold text-3xl md:text-4xl text-primary">8+</div>
+            <div className="font-display font-bold text-3xl md:text-4xl text-primary">12+</div>
             <div className="text-sm md:text-base text-muted-foreground mt-2">Years Experience</div>
           </div>
           

@@ -70,7 +70,7 @@ export function AboutSection() {
             </h2>
             
             <p className="text-muted-foreground text-lg">
-              Founded in 2015, 6soft Ltd has been at the forefront of software testing and AI development. We combine technical expertise with business acumen to deliver solutions that drive real results.
+              Founded with a vision for excellence, 6soft Ltd has been at the forefront of software testing and AI development for 12 years. We combine technical expertise with business acumen to deliver solutions that drive real results.
             </p>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 py-4">

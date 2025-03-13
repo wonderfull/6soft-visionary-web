@@ -27,8 +27,11 @@ export function Navbar() {
     >
       <div className="container px-4 mx-auto flex items-center justify-between">
         <a href="/" className="flex items-center gap-2">
-          <span className="text-2xl font-display font-bold text-primary">6soft</span>
-          <span className="text-xs font-bold tracking-widest uppercase text-muted-foreground">Ltd</span>
+          <img 
+            src="/lovable-uploads/8abbfb96-1b13-49d3-b516-99a8df3013c9.png" 
+            alt="6soft Logo" 
+            className="h-10 w-auto"
+          />
         </a>
         
         <nav className="hidden md:flex items-center space-x-8">

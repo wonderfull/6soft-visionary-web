@@ -13,8 +13,11 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-muted">
           <div className="md:col-span-4 space-y-6">
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-display font-bold text-primary">6soft</span>
-              <span className="text-xs font-bold tracking-widest uppercase text-muted-foreground">Ltd</span>
+              <img 
+                src="/lovable-uploads/8abbfb96-1b13-49d3-b516-99a8df3013c9.png" 
+                alt="6soft Logo" 
+                className="h-12 w-auto"
+              />
             </div>
             <p className="text-muted-foreground">
               Transforming businesses through innovative software testing and AI solutions.
