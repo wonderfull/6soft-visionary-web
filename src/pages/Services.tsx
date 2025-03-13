@@ -1,8 +1,7 @@
-
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Code, Database, Network, Search, ServerCog, Shield, Terminal, Settings, LineChart, Server, Chip, Cloud } from "lucide-react";
+import { ArrowRight, Code, Database, Network, Search, ServerCog, Shield, Terminal, Settings, LineChart, Server, Cpu, Cloud } from "lucide-react";
 
 const ServiceCard = ({ title, description, icon, delay, isVisible }) => (
   <div 
@@ -122,7 +121,7 @@ const Services = () => {
     {
       title: "IoT Solutions",
       description: "Connect and manage your devices with our Internet of Things services.",
-      icon: <Chip className="h-6 w-6 text-primary" />,
+      icon: <Cpu className="h-6 w-6 text-primary" />,
       delay: 850
     }
   ];
