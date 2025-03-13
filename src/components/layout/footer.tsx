@@ -1,4 +1,3 @@
-
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,7 +15,7 @@ export function Footer() {
               <img 
                 src="/lovable-uploads/8abbfb96-1b13-49d3-b516-99a8df3013c9.png" 
                 alt="6soft Logo" 
-                className="h-12 w-auto"
+                className="h-12 w-auto object-contain"
               />
             </div>
             <p className="text-muted-foreground">

@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/ui/nav-link";
@@ -30,7 +29,7 @@ export function Navbar() {
           <img 
             src="/lovable-uploads/8abbfb96-1b13-49d3-b516-99a8df3013c9.png" 
             alt="6soft Logo" 
-            className="h-10 w-auto"
+            className="h-10 w-auto object-contain"
           />
         </a>
         
@@ -59,7 +58,6 @@ export function Navbar() {
         </button>
       </div>
       
-      {/* Mobile Menu */}
       <div className={cn(
         "fixed inset-0 bg-background z-40 md:hidden transition-transform duration-300 ease-in-out transform",
         isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
