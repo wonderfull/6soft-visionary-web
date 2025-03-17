@@ -5,16 +5,16 @@ import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
-  
+
   return (
     <footer className="bg-secondary pt-20 pb-6">
       <div className="container px-4 mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-muted">
           <div className="md:col-span-4 space-y-6">
             <div className="flex items-center gap-2">
-              <img 
-                src="/lovable-uploads/8abbfb96-1b13-49d3-b516-99a8df3013c9.png" 
-                alt="6soft Logo" 
+              <img
+                src="/uploads/8abbfb96-1b13-49d3-b516-99a8df3013c9.png"
+                alt="6soft Logo"
                 className="h-12 w-auto object-contain"
               />
             </div>
@@ -36,7 +36,7 @@ export function Footer() {
               </a>
             </div>
           </div>
-          
+
           <div className="md:col-span-2 space-y-4">
             <h4 className="font-medium text-foreground">Services</h4>
             <ul className="space-y-2.5">
@@ -46,7 +46,7 @@ export function Footer() {
               <li><a href="/services" className="text-muted-foreground hover:text-primary transition-colors">Development</a></li>
             </ul>
           </div>
-          
+
           <div className="md:col-span-2 space-y-4">
             <h4 className="font-medium text-foreground">Company</h4>
             <ul className="space-y-2.5">
@@ -56,16 +56,16 @@ export function Footer() {
               <li><a href="/blog" className="text-muted-foreground hover:text-primary transition-colors">Blog</a></li>
             </ul>
           </div>
-          
+
           <div className="md:col-span-4 space-y-4">
             <h4 className="font-medium text-foreground">Stay updated</h4>
             <p className="text-muted-foreground">
               Subscribe to our newsletter for the latest news and insights.
             </p>
             <div className="flex gap-2">
-              <Input 
-                type="email" 
-                placeholder="Your email address" 
+              <Input
+                type="email"
+                placeholder="Your email address"
                 className="rounded-full"
               />
               <Button className="rounded-full min-w-20">
@@ -74,7 +74,7 @@ export function Footer() {
             </div>
           </div>
         </div>
-        
+
         <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-muted-foreground text-sm">
             © {currentYear} 6soft Ltd. All rights reserved.
