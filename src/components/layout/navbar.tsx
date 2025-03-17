@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/ui/nav-link";
-import { Menu, X } from "lucide-react";
+import { Link, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -12,7 +12,7 @@ export function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
-    
+
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -26,88 +26,98 @@ export function Navbar() {
     >
       <div className="container px-4 mx-auto flex items-center justify-between">
         <a href="/" className="flex items-center gap-2">
-          <img 
-            src="/lovable-uploads/8abbfb96-1b13-49d3-b516-99a8df3013c9.png" 
-            alt="6soft Logo" 
+          <img
+            src="/lovable-uploads/8abbfb96-1b13-49d3-b516-99a8df3013c9.png"
+            alt="6soft Logo"
             className="h-10 w-auto object-contain"
           />
         </a>
-        
+
         <nav className="hidden md:flex items-center space-x-8">
           <NavLink to="/">Home</NavLink>
-          <NavLink to="/services">Services</NavLink>
-          <NavLink to="/about">About</NavLink>
-          <NavLink to="/case-studies">Case Studies</NavLink>
+          <NavLink to="/Services">Services</NavLink>
+          <NavLink to="/About">About</NavLink>
+
           <NavLink to="/contact">Contact</NavLink>
         </nav>
-        
+
         <div className="hidden md:flex items-center space-x-4">
-          <Button variant="outline" size="sm" className="rounded-full">
-            Log In
-          </Button>
-          <Button size="sm" className="rounded-full">
-            Get Started
-          </Button>
+          <NavLink to="/login">
+            <Button variant="outline" size="sm" className="rounded-full">
+
+              Log In
+
+            </Button>
+          </NavLink>
+          <NavLink to="/getstarted">
+            <Button size="sm" className="rounded-full">
+              Get Started
+            </Button>
+          </NavLink>
         </div>
-        
-        <button 
+
+        <button
           className="md:hidden text-foreground"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
-      
+
       <div className={cn(
         "fixed inset-0 bg-background z-40 md:hidden transition-transform duration-300 ease-in-out transform",
         isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
       )}>
         <div className="container h-full flex flex-col pt-20 pb-6 px-4">
           <nav className="flex flex-col space-y-6 text-lg">
-            <NavLink 
-              to="/" 
+            <NavLink
+              to="/"
               className="py-3 border-b border-border"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Home
             </NavLink>
-            <NavLink 
-              to="/services" 
+            <NavLink
+              to="/services"
               className="py-3 border-b border-border"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Services
             </NavLink>
-            <NavLink 
-              to="/about" 
+            <NavLink
+              to="/about"
               className="py-3 border-b border-border"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               About
             </NavLink>
-            <NavLink 
-              to="/case-studies" 
+            <NavLink
+              to="/case-studies"
               className="py-3 border-b border-border"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Case Studies
             </NavLink>
-            <NavLink 
-              to="/contact" 
+            <NavLink
+              to="/contact"
               className="py-3 border-b border-border"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Contact
             </NavLink>
           </nav>
-          
+
           <div className="mt-auto grid grid-cols-2 gap-4">
-            <Button variant="outline" size="lg" className="w-full">
-              Log In
-            </Button>
-            <Button size="lg" className="w-full">
-              Get Started
-            </Button>
+            <NavLink to="/login">
+              <Button variant="outline" size="lg" className="w-full">
+                Log In
+              </Button>
+            </NavLink>
+            <NavLink to="/services">
+              <Button size="lg" className="w-full">
+                Get Started
+              </Button>
+            </NavLink>
           </div>
         </div>
       </div>

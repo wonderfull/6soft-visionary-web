@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Code, Database, Network, Search, ServerCog, Shield, Terminal, Settings, LineChart, Server, Cpu, Cloud } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const ServiceCard = ({ title, description, icon, delay, isVisible }) => (
-  <div 
+  <div
     className={cn(
       "bg-card rounded-lg p-8 border border-border shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-300",
       `transition-all duration-700 delay-${delay}`,
@@ -26,10 +27,10 @@ const ServiceCard = ({ title, description, icon, delay, isVisible }) => (
 const Services = () => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
-  
+
   useEffect(() => {
     setIsVisible(true);
-    
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -39,18 +40,18 @@ const Services = () => {
       },
       { threshold: 0.1 }
     );
-    
+
     if (sectionRef.current) {
       observer.observe(sectionRef.current);
     }
-    
+
     return () => {
       if (sectionRef.current) {
         observer.unobserve(sectionRef.current);
       }
     };
   }, []);
-  
+
   const services = [
     {
       title: "Software Testing",
@@ -125,13 +126,13 @@ const Services = () => {
       delay: 850
     }
   ];
-  
+
   return (
     <div>
       {/* Hero Section */}
       <section className="pt-32 pb-20 bg-accent">
         <div className="container px-4 mx-auto">
-          <div 
+          <div
             className={cn(
               "max-w-3xl mx-auto text-center space-y-6 transition-all duration-1000",
               isVisible ? "opacity-100" : "opacity-0 translate-y-10"
@@ -149,13 +150,13 @@ const Services = () => {
           </div>
         </div>
       </section>
-      
+
       {/* Services Grid */}
       <section ref={sectionRef} className="py-24">
         <div className="container px-4 mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service, index) => (
-              <ServiceCard 
+              <ServiceCard
                 key={index}
                 title={service.title}
                 description={service.description}
@@ -167,11 +168,11 @@ const Services = () => {
           </div>
         </div>
       </section>
-      
+
       {/* CTA Section */}
       <section className="py-20 bg-secondary">
         <div className="container px-4 mx-auto">
-          <div 
+          <div
             className={cn(
               "max-w-4xl mx-auto text-center space-y-8 transition-all duration-1000",
               isVisible ? "opacity-100" : "opacity-0 translate-y-10"
@@ -184,8 +185,10 @@ const Services = () => {
               Our team can create a tailored service package to meet your specific business requirements.
             </p>
             <Button size="lg" className="rounded-full">
-              Contact Us
-              <ArrowRight className="ml-2 h-4 w-4" />
+              <Link to="/contact" className="flex items-center">
+                Contact Us
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
             </Button>
           </div>
         </div>
