@@ -37,7 +37,7 @@ export function Navbar() {
           <NavLink to="/">Home</NavLink>
           <NavLink to="/Services">Services</NavLink>
           <NavLink to="/About">About</NavLink>
-
+          <NavLink to="/careers">Careers</NavLink>
           <NavLink to="/contact">Contact</NavLink>
         </nav>
 
@@ -97,6 +97,13 @@ export function Navbar() {
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Case Studies
+            </NavLink>
+            <NavLink
+              to="/careers"
+              className="py-3 border-b border-border"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Careers
             </NavLink>
             <NavLink
               to="/contact"

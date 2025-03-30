@@ -12,6 +12,7 @@ import About from "./pages/about";
 import Contact from "./pages/Contact";
 import Login from "./pages/login";
 import GetStarted from "./pages/getstarted";
+import Careers from "./pages/careers";
 
 const queryClient = new QueryClient();
 
@@ -29,6 +30,7 @@ const App = () => (
             <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<Login />} />
             <Route path="/getstarted" element={<GetStarted />} />
+            <Route path="/careers" element={<Careers />} />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           </Route>
