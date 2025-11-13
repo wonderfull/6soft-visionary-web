@@ -1,6 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 export function HeroSection() {
@@ -66,15 +67,20 @@ export function HeroSection() {
           </p>
 
           <div
-            className={`flex flex-col sm:flex-row gap-4 justify-center pt-4 transition-all duration-1000 delay-400 ${isVisible ? 'opacity-100' : 'opacity-0 translate-y-10'}`}
+            className={`flex flex-col sm:flex-row gap-4 justify-center pt-4 transition-all duration-1000 ${isVisible ? 'opacity-100' : 'opacity-0 translate-y-10'}`}
+            style={{ transitionDelay: "400ms" }}
           >
-            <Button size="lg" className="rounded-full text-md px-8">
-              Get Started
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-            <Button variant="outline" size="lg" className="rounded-full text-md px-8">
-              Our Services
-            </Button>
+            <Link to="/getstarted" className="flex-1 sm:flex-none">
+              <Button size="lg" className="w-full rounded-full text-md px-8">
+                Get Started
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+            <Link to="/services" className="flex-1 sm:flex-none">
+              <Button variant="outline" size="lg" className="w-full rounded-full text-md px-8">
+                Our Services
+              </Button>
+            </Link>
           </div>
         </div>
 

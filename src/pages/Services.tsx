@@ -7,10 +7,10 @@ import { Link } from "react-router-dom";
 const ServiceCard = ({ title, description, icon, delay, isVisible }) => (
   <div
     className={cn(
-      "bg-card rounded-lg p-8 border border-border shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-300",
-      `transition-all duration-700 delay-${delay}`,
+      "bg-card rounded-lg p-8 border border-border shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-700",
       isVisible ? "opacity-100" : "opacity-0 translate-y-10"
     )}
+    style={{ transitionDelay: `${delay}ms` }}
   >
     <div className="p-3 rounded-lg bg-primary/10 w-fit mb-6">
       {icon}

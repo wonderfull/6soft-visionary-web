@@ -1,10 +1,11 @@
+import type { FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import emailjs from "@emailjs/browser";
 import { toast } from "@/components/ui/use-toast";
+import { sendEmailForm } from "@/lib/email";
 
 const Careers = () => {
     const [isVisible, setIsVisible] = useState(false);
@@ -39,16 +40,14 @@ const Careers = () => {
         };
     }, []);
 
-    const handleApplySubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
+    const handleApplySubmit = async (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
         setIsApplying(true);
         try {
-            const result = await emailjs.sendForm(
-                'service_226r9io',
-                'template_xtkxvgr',
-                applyFormRef.current,
-                'fcjEy6gtr_yqAOTeT'
-            );
+            if (!applyFormRef.current) {
+                throw new Error("Application form is not ready yet.");
+            }
+            const result = await sendEmailForm("careers", applyFormRef.current);
             console.log("Application sent successfully:", result.text);
             setIsApplying(false);
             setIsApplied(true);
@@ -222,7 +221,6 @@ const Careers = () => {
             </section>
 
             {/* Apply Now Modal */}
-            {/* Apply Now Modal */}
             {showApplyForm && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
                     <div className="bg-card rounded-lg p-8 border border-border shadow-lg w-full max-w-lg relative">
@@ -233,17 +231,6 @@ const Careers = () => {
                             &times;
                         </button>
                         <h2 className="text-2xl font-bold mb-6">Apply for AI Developer</h2>
-                        {/* Note regarding CV */}
-                        <p className="text-muted-foreground text-sm mb-4">
-                            Please send your updated CV to{" "}
-                            <a
-                                href="mailto:careers@6soft.co.uk"
-                                className="text-primary underline"
-                            >
-                                careers@6soft.co.uk
-                            </a>
-                            .
-                        </p>
                         {isApplied ? (
                             <div className="flex flex-col items-center justify-center p-8 text-center">
                                 <p className="text-lg font-medium mb-2">Application Sent!</p>
@@ -252,16 +239,9 @@ const Careers = () => {
                                 </p>
                             </div>
                         ) : (
-                            <form
-                                ref={applyFormRef}
-                                onSubmit={handleApplySubmit}
-                                className="space-y-6"
-                            >
+                            <form ref={applyFormRef} onSubmit={handleApplySubmit} className="space-y-6">
                                 <div>
-                                    <label
-                                        htmlFor="applicant_name"
-                                        className="block text-sm font-medium mb-2"
-                                    >
+                                    <label htmlFor="applicant_name" className="block text-sm font-medium mb-2">
                                         Name
                                     </label>
                                     <Input
@@ -272,10 +252,7 @@ const Careers = () => {
                                     />
                                 </div>
                                 <div>
-                                    <label
-                                        htmlFor="applicant_email"
-                                        className="block text-sm font-medium mb-2"
-                                    >
+                                    <label htmlFor="applicant_email" className="block text-sm font-medium mb-2">
                                         Email
                                     </label>
                                     <Input
@@ -287,10 +264,7 @@ const Careers = () => {
                                     />
                                 </div>
                                 <div>
-                                    <label
-                                        htmlFor="cover_letter"
-                                        className="block text-sm font-medium mb-2"
-                                    >
+                                    <label htmlFor="cover_letter" className="block text-sm font-medium mb-2">
                                         Cover Letter
                                     </label>
                                     <Textarea
@@ -311,7 +285,6 @@ const Careers = () => {
                     </div>
                 </div>
             )}
-
         </div>
     );
 };

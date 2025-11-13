@@ -1,14 +1,13 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { cn } from "@/lib/utils";
-import { Lock, Mail, User, Phone, Briefcase, Globe } from "lucide-react";
-import emailjs from '@emailjs/browser';
+import { Mail, User, Phone, Briefcase, Globe } from "lucide-react";
+import { toast } from "@/components/ui/use-toast";
+import { sendEmail } from "@/lib/email";
 
 const GetStarted = () => {
-    const [formData, setFormData] = useState({
+    const initialState = {
         fullName: "",
         email: "",
         phone: "",
@@ -16,31 +15,36 @@ const GetStarted = () => {
         website: "",
         role: "",
         message: ""
-    });
+    };
+    const [formData, setFormData] = useState(initialState);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
+    const handleChange = (event) => {
+        const { name, value } = event.target;
+        setFormData((previous) => ({ ...previous, [name]: value }));
     };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+    const handleSubmit = async (event) => {
+        event.preventDefault();
         setIsSubmitting(true);
 
         try {
-            await emailjs.send(
-                'your_service_id',
-                'your_template_id',
-                formData,
-                'your_user_id'
-            );
-            alert("Details submitted successfully!");
+            await sendEmail("getStarted", formData);
+            toast({
+                title: "Details submitted successfully",
+                description: "Our team will reach out shortly.",
+            });
+            setFormData(initialState);
         } catch (error) {
             console.error("Error submitting details:", error);
-            alert("Submission failed. Please try again.");
+            toast({
+                title: "Submission failed",
+                description: "Please try again or contact us directly.",
+                variant: "destructive",
+            });
+        } finally {
+            setIsSubmitting(false);
         }
-
-        setIsSubmitting(false);
     };
 
     return (
@@ -109,15 +113,19 @@ const GetStarted = () => {
                         <label htmlFor="companyName" className="block text-sm font-medium mb-2">
                             Company Name
                         </label>
-                        <Input
-                            id="companyName"
-                            name="companyName"
-                            type="text"
-                            value={formData.companyName}
-                            onChange={handleChange}
-                            placeholder="Your company name"
-                            required
-                        />
+                        <div className="relative">
+                            <Briefcase className="absolute left-3 top-3.5 h-5 w-5 text-primary" />
+                            <Input
+                                id="companyName"
+                                name="companyName"
+                                type="text"
+                                value={formData.companyName}
+                                onChange={handleChange}
+                                placeholder="Your company name"
+                                required
+                                className="pl-10"
+                            />
+                        </div>
                     </div>
 
                     <div>

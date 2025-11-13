@@ -1,12 +1,15 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/ui/nav-link";
-import { Link, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/context/auth-context";
+import { toast } from "@/components/ui/use-toast";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { isAuthenticated, user, logout, isLoading } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,6 +19,15 @@ export function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const handleLogout = () => {
+    logout();
+    setIsMobileMenuOpen(false);
+    toast({
+      title: "Signed out",
+      description: "You have been signed out successfully.",
+    });
+  };
 
   return (
     <header
@@ -35,25 +47,44 @@ export function Navbar() {
 
         <nav className="hidden md:flex items-center space-x-8">
           <NavLink to="/">Home</NavLink>
-          <NavLink to="/Services">Services</NavLink>
-          <NavLink to="/About">About</NavLink>
+          <NavLink to="/services">Services</NavLink>
+          <NavLink to="/about">About</NavLink>
+          <NavLink to="/case-studies">Case Studies</NavLink>
           <NavLink to="/careers">Careers</NavLink>
           <NavLink to="/contact">Contact</NavLink>
+          {isAuthenticated ? <NavLink to="/mail">Mail</NavLink> : null}
         </nav>
 
         <div className="hidden md:flex items-center space-x-4">
-          <NavLink to="/login">
-            <Button variant="outline" size="sm" className="rounded-full">
-
-              Log In
-
-            </Button>
-          </NavLink>
-          <NavLink to="/getstarted">
-            <Button size="sm" className="rounded-full">
-              Get Started
-            </Button>
-          </NavLink>
+          {isAuthenticated ? (
+            <>
+              <span className="text-sm text-muted-foreground">
+                {user?.identifier}
+              </span>
+              <Button
+                variant="outline"
+                size="sm"
+                className="rounded-full"
+                onClick={handleLogout}
+                disabled={isLoading}
+              >
+                Log Out
+              </Button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login">
+                <Button variant="outline" size="sm" className="rounded-full">
+                  Log In
+                </Button>
+              </NavLink>
+              <NavLink to="/getstarted">
+                <Button size="sm" className="rounded-full">
+                  Get Started
+                </Button>
+              </NavLink>
+            </>
+          )}
         </div>
 
         <button
@@ -112,19 +143,58 @@ export function Navbar() {
             >
               Contact
             </NavLink>
+            {isAuthenticated ? (
+              <NavLink
+                to="/mail"
+                className="py-3 border-b border-border"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Mail
+              </NavLink>
+            ) : null}
           </nav>
 
           <div className="mt-auto grid grid-cols-2 gap-4">
-            <NavLink to="/login">
-              <Button variant="outline" size="lg" className="w-full">
-                Log In
-              </Button>
-            </NavLink>
-            <NavLink to="/services">
-              <Button size="lg" className="w-full">
-                Get Started
-              </Button>
-            </NavLink>
+            {isAuthenticated ? (
+              <>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="w-full"
+                  onClick={handleLogout}
+                  disabled={isLoading}
+                >
+                  Log Out
+                </Button>
+                <NavLink to="/getstarted">
+                  <Button size="lg" className="w-full" onClick={() => setIsMobileMenuOpen(false)}>
+                    Get Started
+                  </Button>
+                </NavLink>
+              </>
+            ) : (
+              <>
+                <NavLink to="/login">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className="w-full"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Log In
+                  </Button>
+                </NavLink>
+                <NavLink to="/getstarted">
+                  <Button
+                    size="lg"
+                    className="w-full"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Get Started
+                  </Button>
+                </NavLink>
+              </>
+            )}
           </div>
         </div>
       </div>

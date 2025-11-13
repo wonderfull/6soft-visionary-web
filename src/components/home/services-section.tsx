@@ -15,10 +15,10 @@ interface ServiceCardProps {
 const ServiceCard = ({ title, description, icon, delay, isVisible }: ServiceCardProps) => (
   <div 
     className={cn(
-      "bg-card rounded-lg p-8 border border-border shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-300",
-      `transition-all duration-700 delay-${delay}`,
+      "bg-card rounded-lg p-8 border border-border shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-700",
       isVisible ? "opacity-100" : "opacity-0 translate-y-10"
     )}
+    style={{ transitionDelay: `${delay}ms` }}
   >
     <div className="p-3 rounded-lg bg-primary/10 w-fit mb-6">
       {icon}
@@ -139,9 +139,10 @@ export function ServicesSection() {
         
         <div 
           className={cn(
-            "mt-16 text-center transition-all duration-700 delay-900",
+            "mt-16 text-center transition-all duration-700",
             isVisible ? "opacity-100" : "opacity-0 translate-y-10"
           )}
+          style={{ transitionDelay: "900ms" }}
         >
           <Button className="rounded-full">
             Explore All Services

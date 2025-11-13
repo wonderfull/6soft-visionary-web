@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export function CTASection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -56,21 +57,25 @@ export function CTASection() {
             </p>
             
             <div className="flex flex-wrap justify-center gap-4">
-              <Button 
-                size="lg" 
-                className="bg-white text-primary hover:bg-white/90 rounded-full"
-              >
-                Book a Consultation
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
+              <Link to="/contact">
+                <Button 
+                  size="lg" 
+                  className="bg-white text-primary hover:bg-white/90 rounded-full"
+                >
+                  Book a Consultation
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
               
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="border-white text-white hover:bg-white/10 rounded-full"
-              >
-                View Case Studies
-              </Button>
+              <Link to="/case-studies">
+                <Button 
+                  variant="outline" 
+                  size="lg" 
+                  className="border-white text-white hover:bg-white/10 rounded-full"
+                >
+                  View Case Studies
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
