@@ -1,3 +1,4 @@
+import type { FormEvent } from "react";
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -5,21 +6,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/use-toast";
-import { ArrowRight, Mail, Phone, MapPin, CheckCircle, AlertCircle } from "lucide-react";
-import emailjs from '@emailjs/browser';
+import { ArrowRight, Mail, Phone, MapPin, CheckCircle } from "lucide-react";
+import { sendEmailForm } from "@/lib/email";
 
 const Contact = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const formRef = useRef();
+  const formRef = useRef<HTMLFormElement | null>(null);
   const sectionRef = useRef(null);
 
-  // Initialize EmailJS with your user ID in a useEffect hook
   useEffect(() => {
-    // Make sure to replace 'YOUR_USER_ID' with your actual EmailJS user ID
-    // emailjs.init("YOUR_USER_ID");
-
     setIsVisible(true);
 
     const observer = new IntersectionObserver(
@@ -43,18 +40,16 @@ const Contact = () => {
     };
   }, []);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setIsSubmitting(true);
 
     try {
-      // Replace these with your actual EmailJS service, template, and user IDs
-      const result = await emailjs.sendForm(
-        'service_226r9io',
-        'template_xtkxvgr',
-        formRef.current,
-        'fcjEy6gtr_yqAOTeT'
-      );
+      if (!formRef.current) {
+        throw new Error("Contact form is not ready yet.");
+      }
+
+      const result = await sendEmailForm("contact", formRef.current);
 
       console.log('Message sent successfully:', result.text);
       setIsSubmitting(false);
@@ -66,10 +61,11 @@ const Contact = () => {
         variant: "default",
       });
 
-      // Reset form after some time
       setTimeout(() => {
         setIsSubmitted(false);
-        e.target.reset();
+        if (formRef.current) {
+          formRef.current.reset();
+        }
       }, 5000);
 
     } catch (error) {

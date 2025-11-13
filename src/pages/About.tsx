@@ -164,9 +164,10 @@ const About = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <div
               className={cn(
-                "bg-card rounded-lg p-8 border border-border shadow-sm transition-all duration-700 delay-300",
+                "bg-card rounded-lg p-8 border border-border shadow-sm transition-all duration-700",
                 isVisible ? "opacity-100" : "opacity-0 translate-y-10"
               )}
+              style={{ transitionDelay: "300ms" }}
             >
               <h3 className="text-xl font-medium mb-4">Innovation</h3>
               <p className="text-muted-foreground">
@@ -176,9 +177,10 @@ const About = () => {
 
             <div
               className={cn(
-                "bg-card rounded-lg p-8 border border-border shadow-sm transition-all duration-700 delay-400",
+                "bg-card rounded-lg p-8 border border-border shadow-sm transition-all duration-700",
                 isVisible ? "opacity-100" : "opacity-0 translate-y-10"
               )}
+              style={{ transitionDelay: "400ms" }}
             >
               <h3 className="text-xl font-medium mb-4">Excellence</h3>
               <p className="text-muted-foreground">
@@ -188,9 +190,10 @@ const About = () => {
 
             <div
               className={cn(
-                "bg-card rounded-lg p-8 border border-border shadow-sm transition-all duration-700 delay-500",
+                "bg-card rounded-lg p-8 border border-border shadow-sm transition-all duration-700",
                 isVisible ? "opacity-100" : "opacity-0 translate-y-10"
               )}
+              style={{ transitionDelay: "500ms" }}
             >
               <h3 className="text-xl font-medium mb-4">Integrity</h3>
               <p className="text-muted-foreground">
@@ -200,9 +203,10 @@ const About = () => {
 
             <div
               className={cn(
-                "bg-card rounded-lg p-8 border border-border shadow-sm transition-all duration-700 delay-600",
+                "bg-card rounded-lg p-8 border border-border shadow-sm transition-all duration-700",
                 isVisible ? "opacity-100" : "opacity-0 translate-y-10"
               )}
+              style={{ transitionDelay: "600ms" }}
             >
               <h3 className="text-xl font-medium mb-4">Collaboration</h3>
               <p className="text-muted-foreground">
@@ -212,9 +216,10 @@ const About = () => {
 
             <div
               className={cn(
-                "bg-card rounded-lg p-8 border border-border shadow-sm transition-all duration-700 delay-700",
+                "bg-card rounded-lg p-8 border border-border shadow-sm transition-all duration-700",
                 isVisible ? "opacity-100" : "opacity-0 translate-y-10"
               )}
+              style={{ transitionDelay: "700ms" }}
             >
               <h3 className="text-xl font-medium mb-4">Client Focus</h3>
               <p className="text-muted-foreground">
@@ -224,9 +229,10 @@ const About = () => {
 
             <div
               className={cn(
-                "bg-card rounded-lg p-8 border border-border shadow-sm transition-all duration-700 delay-800",
+                "bg-card rounded-lg p-8 border border-border shadow-sm transition-all duration-700",
                 isVisible ? "opacity-100" : "opacity-0 translate-y-10"
               )}
+              style={{ transitionDelay: "800ms" }}
             >
               <h3 className="text-xl font-medium mb-4">Adaptability</h3>
               <p className="text-muted-foreground">

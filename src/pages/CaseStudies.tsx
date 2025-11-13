@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface CaseStudy {
   id: number;
@@ -91,10 +92,10 @@ const caseStudies: CaseStudy[] = [
 const CaseStudyCard = ({ caseStudy, isVisible, delay }) => (
   <div 
     className={cn(
-      "bg-card rounded-lg overflow-hidden border border-border shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-300",
-      `transition-all duration-700 delay-${delay}`,
+      "bg-card rounded-lg overflow-hidden border border-border shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-700",
       isVisible ? "opacity-100" : "opacity-0 translate-y-10"
     )}
+    style={{ transitionDelay: `${delay}ms` }}
   >
     <div className="aspect-video overflow-hidden">
       <img
@@ -244,10 +245,12 @@ const CaseStudies = () => {
             <p className="text-xl text-muted-foreground">
               Let's discuss how we can help your business achieve its technology goals.
             </p>
-            <Button size="lg" className="rounded-full">
-              Get in Touch
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
+            <Link to="/contact">
+              <Button size="lg" className="rounded-full">
+                Get in Touch
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
